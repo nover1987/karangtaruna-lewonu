@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin | Karang Taruna</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f0f9f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .kotak-login {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 77, 38, 0.15);
+            border-top: 4px solid #006633;
+            text-align: center;
+        }
+
+        .kotak-login h2 {
+            color: #004d26;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .kotak-login h2::before {
+            content: "🔐";
+        }
+
+        .nama-organisasi {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-grup {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-grup label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-grup input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-grup input:focus {
+            outline: none;
+            border-color: #006633;
+            box-shadow: 0 0 0 2px rgba(0, 102, 51, 0.15);
+        }
+
+        .tombol-masuk {
+            width: 100%;
+            padding: 0.9rem;
+            background-color: #006633;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .tombol-masuk:hover {
+            background-color: #004d26;
+        }
+
+        .tautan-kembali {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #006633;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .tautan-kembali:hover {
+            text-decoration: underline;
+        }
+
+        .pesan-error {
+            margin-top: 1rem;
+            padding: 0.7rem;
+            background-color: #ffebee;
+            color: #c62828;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="kotak-login">
+        <h2>LOGIN ADMIN</h2>
+        <div class="nama-organisasi">Karang Taruna "Mandiri Taruna Sejahtera"</div>
+
+        <form id="formLogin">
+            <div class="form-grup">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="form-grup">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="tombol-masuk">Masuk</button>
+        </form>
+
+        <div id="pesanError" class="pesan-error">Username atau Password salah!</div>
+
+        <a href="index.html" class="tautan-kembali">← Kembali ke Situs Utama</a>
+    </div>
+
+    <script>
+        // Data login bawaan (bisa kamu ganti sesuai keinginan)
+        const usernameBenar = "admin";
+        const passwordBenar = "admin123";
+
+        const form = document.getElementById("formLogin");
+        const pesanError = document.getElementById("pesanError");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const inputUser = document.getElementById("username").value.trim();
+            const inputPass = document.getElementById("password").value.trim();
+
+            if (inputUser === usernameBenar && inputPass === passwordBenar) {
+                // Tandai sudah login
+                localStorage.setItem("adminMasuk", "YA");
+                // Arahkan ke halaman dashboard
+                window.location.href = "admin-dashboard.html";
+            } else {
+                // Tampilkan pesan kesalahan
+                pesanError.style.display = "block";
+                setTimeout(() => pesanError.style.display = "none", 3000);
+            }
+        });
+    </script>
+</body>
+</html>

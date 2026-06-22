@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struktur Pengurus | Karang Taruna</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header-atas">
+    <img src="gambar/logo-karang-taruna.png" alt="Logo Karang Taruna" class="logo-header">
+    <div class="teks-header">
+        <h1>Karang Taruna "MANDIRI TARUNA SEJAHTERA"</h1>
+        <p>Desa Lewonu, Kecamatan Burau, Kabupaten Luwu Timur<br>Provinsi Sulawesi Selatan</p>
+    </div>
+</div>
+
+<!-- NAVIGASI - SAMA SETELAN AWAL -->
+<nav>
+    <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="struktur.html" class="aktif">Struktur Pengurus</a></li>
+        <li><a href="program.html">Program Kerja</a></li>
+        <li><a href="kegiatan.html">Kegiatan & Berita</a></li>
+        <li><a href="galeri.html">Galeri Foto</a></li>
+        <li><a href="kontak.html">Kontak Kami</a></li>
+        <li><a href="admin-login.html" class="tombol-admin">🔐 Login Admin</a></li>
+    </ul>
+</nav>
+
+<!-- KONTEN -->
+<div class="konten-wrapper">
+    <div class="konten-box">
+        <h2>Struktur Pengurus Karang Taruna</h2>
+        <div class="daftar-pengurus" id="daftarPengurus">
+            <p class="pesan-kosong">Belum ada data pengurus yang ditambahkan.</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Karang Taruna "MANDIRI TARUNA SEJAHTERA" - Desa Lewonu, Luwu Timur | Semua Hak Dilindungi
+</footer>
+
+<script>
+const data = localStorage.getItem("struktur");
+const tempat = document.getElementById("daftarPengurus");
+
+if (data && data.trim() !== "") {
+    const baris = data.split("\n");
+    let isi = "";
+    baris.forEach(bar => {
+        bar = bar.trim();
+        if (!bar) return;
+        const bagian = bar.split("|");
+        if (bagian.length === 3) {
+            isi += `<div class="kartu-pengurus">
+                <h3>${bagian[0].trim()}</h3>
+                <img src="${bagian[2].trim()}" alt="${bagian[0].trim()}">
+                <p>${bagian[1].trim()}</p>
+            </div>`;
+        }
+    });
+    tempat.innerHTML = isi;
+}
+</script>
+
+</body>
+</html>

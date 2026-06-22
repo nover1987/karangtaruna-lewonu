@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | Karang Taruna</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+        .menu-bawah { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.25); display: flex; flex-direction: column; gap: 0.7rem; }
+        .menu-item.kembali { background-color: #15803d; color: white; }
+        .menu-item.kembali:hover { background-color: #166534; color: white; }
+        .menu-item.keluar { background-color: #dc2626; color: white; }
+        .menu-item.keluar:hover { background-color: #b91c1c; color: white; }
+        .baris-input { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.8rem; margin: 1rem 0; }
+        .baris-input input { padding: 0.7rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem; }
+        .daftar-tampilan { border: 1px solid #eee; border-radius: 6px; padding: 1rem; min-height: 100px; margin-bottom: 1rem; background: #fafafa; }
+        .item-daftar { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; margin: 0.5rem 0; background: white; border-radius: 4px; border-left: 3px solid #006633; }
+        .btn-hapus { background: #dc2626; color: white; border: none; padding: 0.3rem 0.7rem; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="gambar/logo-karang-taruna.png" alt="Logo Karang Taruna" class="logo-sidebar">
+                <h3>MANDIRI TARUNA SEJAHTERA</h3>
+                <p>Panel Pengelolaan Konten</p>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" onclick="tampilkan('beranda'); return false;" class="menu-item">🏠 Halaman Beranda</a>
+                <a href="#" onclick="tampilkan('tentang'); return false;" class="menu-item">ℹ️ Tentang Kami</a>
+                <a href="#" onclick="tampilkan('struktur'); return false;" class="menu-item">👥 Struktur Pengurus</a>
+                <a href="#" onclick="tampilkan('program'); return false;" class="menu-item">📋 Program Kerja</a>
+                <a href="#" onclick="tampilkan('kegiatan'); return false;" class="menu-item">📰 Kegiatan & Berita</a>
+                <a href="#" onclick="tampilkan('galeri'); return false;" class="menu-item">🖼️ Galeri Foto</a>
+                <a href="#" onclick="tampilkan('kontak'); return false;" class="menu-item">📍 Kontak & Peta</a>
+                <div class="menu-bawah">
+                    <a href="index.html" class="menu-item kembali">🔙 Kembali ke Situs Utama</a>
+                    <a href="admin-login.html" onclick="keluarAkun(); return false;" class="menu-item keluar">🚪 Keluar dari Admin</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="admin-konten">
+            <div class="konten-header">
+                <h2>👋 Selamat Datang, Admin</h2>
+                <p>Kelola konten situs dengan mudah dan aman</p>
+            </div>
+            <div id="isiEdit" class="konten-isi">
+                <div class="info-selamat">
+                    <h3>✅ Siap Digunakan</h3>
+                    <p>Pilih menu di samping untuk mulai mengedit konten.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Cek status login
+        if (localStorage.getItem("adminMasuk") !== "YA") {
+            window.location.href = "admin-login.html";
+        }
+
+        // Fungsi keluar
+        function keluarAkun() {
+            localStorage.removeItem("adminMasuk");
+            alert("Berhasil keluar dari panel admin");
+        }
+
+        // Variabel global untuk data struktur
+        let daftarPengurus = [];
+
+        // Fungsi tampilkan menu
+        function tampilkan(hal) {
+            const tempat = document.getElementById("isiEdit");
+            let konten = "";
+
+            switch(hal) {
+                case "beranda":
+                    konten = `
+                        <div class="kotak-edit">
+                            <h3>✍️ Edit Halaman Beranda</h3>
+                            <p class="petunjuk">Tulis sambutan utama dan informasi halaman depan.</p>
+                            <textarea id="dataBeranda" rows="9">${localStorage.getItem("beranda") || "Assalamu'alaikum Warahmatullahi Wabarakatuh,\n\nSelamat datang di situs resmi Karang Taruna Mandiri Taruna Sejahtera Desa Lewonu."}</textarea>
+                            <br><button onclick="simpan('beranda')" class="tombol-simpan">💾 Simpan Perubahan</button>
+                        </div>`;
+                    break;
+
+                case "tentang":
+                    konten = `
+                        <div class="kotak-edit">
+                            <h3>📖 Edit Tentang Kami</h3>
+                            <p class="petunjuk">Tulis profil, visi, misi, dan tujuan organisasi.</p>
+                            <textarea id="dataTentang" rows="11">${localStorage.getItem("tentang") || "Karang Taruna adalah wadah pembinaan generasi muda yang berkedudukan di Desa Lewonu."}</textarea>
+                            <br><button onclick="simpan('tentang')" class="tombol-simpan">💾 Simpan Perubahan</button>
+                        </div>`;
+                    break;
+
+                // ✅ MENU STRUKTUR DIPERBAIKI PENUH
+                case "struktur":
+                    konten = `
+                        <div class="kotak-edit">
+                            <h3>👥 Edit Struktur Pengurus + Unggah Foto</h3>
+                            <div class="petunjuk">
+                                ✅ Cara mengisi:<br>
+                                1. Masukkan Nama Lengkap<br>
+                                2. Masukkan Jabatan<br>
+                                3. Pilih foto dari perangkat<br>
+                                4. Klik Tambah ke Daftar<br>
+                                5. Setelah selesai, klik Simpan
+                            </div>
+
+                            <div class="baris-input">
+                                <input type="text" id="inputNama" placeholder="Nama Lengkap">
+                                <input type="text" id="inputJabatan" placeholder="Jabatan">
+                                <input type="file" id="inputFoto" accept="image/*">
+                            </div>
+
+                            <button onclick="tambahPengurus()" class="tombol-simpan" style="margin-bottom: 1rem;">➕ Tambah ke Daftar</button>
+
+                            <h4 style="margin-bottom: 0.5rem; color: #004d26;">📋 Daftar Pengurus:</h4>
+                            <div id="daftarTampilan" class="daftar-tampilan">
+                                <em style="color: #777;">Belum ada data pengurus</em>
+                            </div>
+
+                            <textarea id="dataStruktur" style="display: none;"></textarea>
+                            <br>
+                            <button onclick="simpan('struktur')" class="tombol-simpan">💾 Simpan Semua Perubahan</button>
+                        </div>`;
+                    setTimeout(muatDataStruktur, 100);
+                    break;
+
+                case "program":
+                    konten = `
+                        <div class="kotak-edit">
+                            <h3>📋 Edit Program Kerja</h3>
+                            <textarea id="dataProgram" rows="12">${localStorage.getItem("program") || ""}</textarea>
+                            <br><button onclick="simpan('program')" class="tombol-simpan">💾 Simpan Perubahan</button>
+                        </div>`;
+                    break;
+
+                case "kegiatan":
+                    konten = `
+                        <div class="kotak-edit">
+                            <h3>📰 Edit Kegiatan & Berita</h3>
+                            <textarea id="dataKegiatan" rows="12">${localStorage.getItem("kegiatan") || ""}</textarea>
+                            <br><button onclick="simpan('kegiatan')" class="tombol-simpan">💾 Simpan Perubahan</button>
+                        </div>`;
+                    break;
+
+                case "galeri":
+                    konten = `
+                        <div class="kotak-edit">
+                            <h3>🖼️ Kelola Galeri Foto</h3>
+                            <p class="petunjuk">Format: nama.jpg | Keterangan singkat</p>
+                            <textarea id="dataGaleri" rows="9">${localStorage.getItem("galeri") || ""}</textarea>
+                            <br><button onclick="simpan('galeri')" class="tombol-simpan">💾 Simpan Perubahan</button>
+                        </div>`;
+                    break;
+
+                case "kontak":
+                    konten = `
+                        <div class="kotak-edit">
+                            <h3>📍 Edit Kontak & Peta</h3>
+                            <textarea id="dataKontak" rows="12">${localStorage.getItem("kontak") || ""}</textarea>
+                            <br><button onclick="simpan('kontak')" class="tombol-simpan">💾 Simpan Perubahan</button>
+                        </div>`;
+                    break;
+            }
+
+            tempat.innerHTML = konten;
+        }
+
+        // Fungsi bantu untuk struktur
+        function muatDataStruktur() {
+            const simpan = localStorage.getItem("struktur");
+            daftarPengurus = [];
+            if (simpan && simpan.trim() !== "") {
+                const baris = simpan.split("\n");
+                baris.forEach(bar => {
+                    bar = bar.trim();
+                    if (!bar) return;
+                    const bagian = bar.split("|");
+                    if (bagian.length === 3) {
+                        daftarPengurus.push({
+                            nama: bagian[0].trim(),
+                            jabatan: bagian[1].trim(),
+                            foto: bagian[2].trim()
+                        });
+                    }
+                });
+            }
+            tampilkanDaftar();
+        }
+
+        function tampilkanDaftar() {
+            const tempat = document.getElementById("daftarTampilan");
+            if (daftarPengurus.length === 0) {
+                tempat.innerHTML = `<em style="color: #777;">Belum ada data pengurus</em>`;
+                return;
+            }
+            let html = "";
+            daftarPengurus.forEach((p, i) => {
+                html += `<div class="item-daftar">
+                    <span><strong>${p.nama}</strong> — ${p.jabatan}</span>
+                    <button onclick="hapusPengurus(${i})" class="btn-hapus">Hapus</button>
+                </div>`;
+            });
+            tempat.innerHTML = html;
+            perbaruiTeksTersembunyi();
+        }
+
+        function tambahPengurus() {
+            const nama = document.getElementById("inputNama").value.trim();
+            const jabatan = document.getElementById("inputJabatan").value.trim();
+            const file = document.getElementById("inputFoto").files[0];
+
+            if (!nama || !jabatan || !file) {
+                alert("⚠️ Isi semua kolom dan pilih foto!");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                daftarPengurus.push({ nama, jabatan, foto: e.target.result });
+                tampilkanDaftar();
+                document.getElementById("inputNama").value = "";
+                document.getElementById("inputJabatan").value = "";
+                document.getElementById("inputFoto").value = "";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function hapusPengurus(indeks) {
+            if (confirm("Yakin ingin menghapus data ini?")) {
+                daftarPengurus.splice(indeks, 1);
+                tampilkanDaftar();
+            }
+        }
+
+        function perbaruiTeksTersembunyi() {
+            const teks = daftarPengurus.map(p => `${p.nama}|${p.jabatan}|${p.foto}`).join("\n");
+            document.getElementById("dataStruktur").value = teks;
+        }
+
+        // Fungsi simpan umum
+        function simpan(nama) {
+            let nilai = "";
+            if (nama === "beranda") nilai = document.getElementById("dataBeranda").value;
+            if (nama === "tentang") nilai = document.getElementById("dataTentang").value;
+            if (nama === "struktur") nilai = document.getElementById("dataStruktur").value;
+            if (nama === "program") nilai = document.getElementById("dataProgram").value;
+            if (nama === "kegiatan") nilai = document.getElementById("dataKegiatan").value;
+            if (nama === "galeri") nilai = document.getElementById("dataGaleri").value;
+            if (nama === "kontak") nilai = document.getElementById("dataKontak").value;
+
+            localStorage.setItem(nama, nilai);
+            alert("✅ Data berhasil disimpan!");
+        }
+    </script>
+</body>
+</html>

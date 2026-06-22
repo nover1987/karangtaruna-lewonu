@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    color: #333;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #004d26, #00331a);
+    color: white;
+    padding: 1.5rem;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.logo-sidebar {
+    width: 65px;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-header h3 {
+    color: #ffcc00;
+    font-size: 1.1rem;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #e6f9ed;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.menu-item:hover {
+    background: #ffcc00;
+    color: #00331a;
+    transform: translateX(3px);
+}
+
+.admin-konten {
+    margin-left: 280px;
+    padding: 2rem;
+    width: 100%;
+}
+
+.konten-header {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    border-left: 5px solid #006633;
+    margin-bottom: 1.5rem;
+}
+
+.konten-isi {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.info-selamat {
+    padding: 1.5rem;
+    background: #f0fdf4;
+    border-left: 4px solid #006633;
+    border-radius: 6px;
+}
+
+.kotak-edit h3 {
+    color: #004d26;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.petunjuk {
+    background: #f8fafc;
+    padding: 0.8rem;
+    border-left: 3px solid #94a3b8;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.tombol-simpan {
+    background: #006633;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tombol-simpan:hover {
+    background: #004d26;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .admin-wrapper {
+        flex-direction: column;
+    }
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .admin-konten {
+        margin-left: 0;
+    }
+}
